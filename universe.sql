@@ -54,7 +54,7 @@ CREATE TABLE public.galaxy (
     discovered_year integer,
     size_in_kly integer,
     age_in_billions_of_years numeric(10,2),
-    type_id integer
+    galaxy_type_id integer
 );
 
 
@@ -87,7 +87,7 @@ ALTER SEQUENCE public.galaxy_galaxy_id_seq OWNED BY public.galaxy.galaxy_id;
 --
 
 CREATE TABLE public.galaxy_type (
-    type_id integer NOT NULL,
+    galaxy_type_id integer NOT NULL,
     name character varying(30) NOT NULL,
     description text
 );
@@ -114,7 +114,7 @@ ALTER TABLE public.galaxy_type_type_id_seq OWNER TO freecodecamp;
 -- Name: galaxy_type_type_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
 --
 
-ALTER SEQUENCE public.galaxy_type_type_id_seq OWNED BY public.galaxy_type.type_id;
+ALTER SEQUENCE public.galaxy_type_type_id_seq OWNED BY public.galaxy_type.galaxy_type_id;
 
 
 --
@@ -354,10 +354,10 @@ ALTER TABLE ONLY public.galaxy ALTER COLUMN galaxy_id SET DEFAULT nextval('publi
 
 
 --
--- Name: galaxy_type type_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+-- Name: galaxy_type galaxy_type_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
 --
 
-ALTER TABLE ONLY public.galaxy_type ALTER COLUMN type_id SET DEFAULT nextval('public.galaxy_type_type_id_seq'::regclass);
+ALTER TABLE ONLY public.galaxy_type ALTER COLUMN galaxy_type_id SET DEFAULT nextval('public.galaxy_type_type_id_seq'::regclass);
 
 
 --
@@ -702,7 +702,7 @@ ALTER TABLE ONLY public.galaxy_type
 --
 
 ALTER TABLE ONLY public.galaxy_type
-    ADD CONSTRAINT galaxy_type_pkey PRIMARY KEY (type_id);
+    ADD CONSTRAINT galaxy_type_pkey PRIMARY KEY (galaxy_type_id);
 
 
 --
@@ -814,7 +814,7 @@ ALTER TABLE ONLY public.star_type
 --
 
 ALTER TABLE ONLY public.galaxy
-    ADD CONSTRAINT galaxy_type_id_fkey FOREIGN KEY (type_id) REFERENCES public.galaxy_type(type_id);
+    ADD CONSTRAINT galaxy_type_id_fkey FOREIGN KEY (galaxy_type_id) REFERENCES public.galaxy_type(galaxy_type_id);
 
 
 --
